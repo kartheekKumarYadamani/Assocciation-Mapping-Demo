@@ -1,14 +1,14 @@
 package org.belenits.assocciation.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
-@Data
+
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
+@Getter
+@Setter
 public class Product {
 
     @Id
@@ -20,6 +20,18 @@ public class Product {
     private boolean isActive;
 
     @ManyToOne
-    @JoinColumn(name="customer_id")
+    @JoinColumn(name="custId",referencedColumnName = "custId")
     private Customer customer;
+
+
+    @Override
+    public String toString() {
+        return "Product{" +
+                "prodId=" + prodId +
+                ", prodName='" + prodName + '\'' +
+                ", prodCategory='" + prodCategory + '\'' +
+                ", prodPrice=" + prodPrice +
+                ", isActive=" + isActive +
+                '}';
+    }
 }

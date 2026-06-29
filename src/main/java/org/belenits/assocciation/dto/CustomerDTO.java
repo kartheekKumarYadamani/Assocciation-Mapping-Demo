@@ -1,15 +1,15 @@
 package org.belenits.assocciation.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.belenits.assocciation.entity.Product;
 
 import java.util.List;
 
-@Data
+
 @NoArgsConstructor
 @AllArgsConstructor
+@Getter
+@Setter
 public class CustomerDTO {
 
     private Integer custId;
@@ -17,6 +17,7 @@ public class CustomerDTO {
     private String custEmail;
     private Integer custPhno;
     private String custLocation;
-    private List<Product> products;
+    private boolean isActive;
+    private List<Integer> products;
 
 }

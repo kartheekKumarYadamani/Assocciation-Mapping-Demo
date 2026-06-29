@@ -1,16 +1,16 @@
 package org.belenits.assocciation.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.util.List;
 
-@Data
+
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
+@Getter
+@Setter
 public class Customer{
 
     @Id
@@ -22,7 +22,19 @@ public class Customer{
     private String custLocation;
     private boolean isActive;
 
-    @OneToMany(mappedBy = "customer",cascade = CascadeType.ALL)
+    @OneToMany(mappedBy ="customer",cascade = CascadeType.ALL)
     private List<Product> products;
 
+
+    @Override
+    public String toString() {
+        return "Customer{" +
+                "custId=" + custId +
+                ", custName='" + custName + '\'' +
+                ", custEmail='" + custEmail + '\'' +
+                ", custPhno=" + custPhno +
+                ", custLocation='" + custLocation + '\'' +
+                ", isActive=" + isActive +
+                '}';
+    }
 }

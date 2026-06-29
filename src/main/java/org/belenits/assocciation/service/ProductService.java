@@ -56,8 +56,9 @@ public class ProductService {
         if (!productRepository.existsById(productId)) {
             throw new ProductNotFoundException("Product not found with ID " + productId);
         }
-        Product product = new Product();
+        Product product=productRepository.findById(productId).orElseThrow(()->new ProductNotFoundException("Product not found with Id "+productId));
         BeanUtils.copyProperties(productDTO, product);
+        product.setProdId(productId);
         Product result = productRepository.save(product);
         BeanUtils.copyProperties(result, productDTO);
         log.info("Product updated successfully!");
